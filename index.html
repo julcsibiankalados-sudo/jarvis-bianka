@@ -1,69 +1,117 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="hu">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#020914">
-<title>J.A.R.V.I.S. — Bianka</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JARVIS | Bianka AI</title>
 <style>
-:root{--cyan:#62e8ff;--blue:#168bff;--dim:#28718d;--bg:#020914}
-*{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;background:radial-gradient(ellipse at 50% 45%,#092744 0%,#041426 42%,#01050c 100%);color:#c9f7ff;font-family:Arial,Helvetica,sans-serif;overflow:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(transparent 49.7%,rgba(72,210,255,.07) 50%,transparent 50.3%),linear-gradient(90deg,transparent 49.7%,rgba(72,210,255,.045) 50%,transparent 50.3%);background-size:100% 5px,5px 100%;opacity:.25}
-header{height:13%;min-height:64px;display:flex;align-items:center;justify-content:space-between;padding:10px 4vw;border-bottom:1px solid #1a7896;letter-spacing:.18em;text-shadow:0 0 12px var(--cyan)}
-.brand{font-size:clamp(17px,3vw,30px);font-weight:700;color:#e1fbff}.sub{font-size:9px;color:#67cce5;letter-spacing:.22em;margin-top:5px}
-.status{font-size:10px;color:#70f5ff;text-align:right;line-height:1.8}
-main{height:74%;display:grid;grid-template-columns:1fr minmax(190px,34%) 1fr;align-items:center;gap:2vw;padding:2vh 4vw}
-.panel{border:1px solid #1a7896;background:linear-gradient(135deg,rgba(8,50,78,.45),rgba(2,12,25,.35));padding:16px;border-radius:4px;box-shadow:0 0 18px #087ca522,inset 0 0 20px #087ca511;min-height:180px}
-.label{font-size:10px;letter-spacing:.2em;color:#56cde8;border-bottom:1px solid #1c6683;padding-bottom:9px;margin-bottom:12px}
-.big{font-size:clamp(24px,4vw,42px);font-weight:300;color:#e0fbff;text-shadow:0 0 16px #2ddcff}
-.small{font-size:12px;color:#7eb9cc;line-height:1.7}
-.core{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-.orb{width:min(35vw,270px);aspect-ratio:1;border-radius:50%;position:relative;display:grid;place-items:center;filter:drop-shadow(0 0 18px #00bfff)}
-.orb:before,.orb:after{content:"";position:absolute;inset:3%;border:2px solid #3ddcff;border-radius:50%;box-shadow:0 0 18px #00bfff,inset 0 0 20px #007bff;animation:spin 18s linear infinite}
-.orb:after{inset:13%;border:1px dashed #6deeff;animation:spin 12s linear infinite reverse}
-.ring{position:absolute;inset:22%;border:1px solid #168bff;border-radius:50%;box-shadow:0 0 25px #008dff,inset 0 0 22px #008dff}
-.pulse{width:34%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#eaffff 0,#62e8ff 12%,#168bff 38%,#063c72 70%,transparent 72%);box-shadow:0 0 25px #00cfff,0 0 65px #087bff;animation:pulse 2.8s ease-in-out infinite}
-.coreName{font-size:clamp(16px,2.4vw,25px);letter-spacing:.25em;margin-top:18px;text-shadow:0 0 12px #00cfff}
-.coreText{font-size:11px;color:#6ecce6;margin-top:8px;letter-spacing:.14em}
-footer{height:13%;min-height:66px;border-top:1px solid #1a7896;display:flex;align-items:center;justify-content:center;gap:12px;padding:8px 3vw}
-button{border:1px solid #37c9ef;background:rgba(5,48,75,.7);color:#c9f7ff;padding:11px 16px;border-radius:3px;letter-spacing:.08em;font-size:11px;box-shadow:0 0 12px #008dcc33}
-button:active{background:#07517a}
-#message{font-size:11px;color:#7cd8ed;max-width:34vw;text-align:center}
-@keyframes spin{to{transform:rotate(360deg)}}@keyframes pulse{50%{transform:scale(.88);opacity:.75}}
-@media(max-width:650px){main{grid-template-columns:1fr 1fr;height:74%;gap:8px;padding:10px 3vw}.core{grid-column:1/3;grid-row:1}.orb{width:min(34vw,165px)}.panel{min-height:110px;padding:10px}.panel.left{grid-column:1;grid-row:2}.panel.right{grid-column:2;grid-row:2}.big{font-size:24px}.small{font-size:10px}header{padding:8px 3vw}footer{gap:6px;flex-wrap:wrap}button{padding:9px 10px;font-size:10px}#message{max-width:90vw;flex-basis:100%}}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #050b16;
+  color: #eaf5ff;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+header {
+  padding: 25px 10px;
+  color: #48baff;
+  letter-spacing: 5px;
+  font-size: 27px;
+}
+.status {
+  color: #55d9ff;
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+.core {
+  width: 180px;
+  height: 180px;
+  margin: 45px auto 25px;
+  border: 3px solid #35baff;
+  border-radius: 50%;
+  box-shadow: 0 0 25px #168cff,
+              inset 0 0 30px #168cff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 42px;
+  color: #65d8ff;
+}
+h2 { color: #55caff; }
+#chat {
+  margin: 25px 15px;
+  padding: 15px;
+  min-height: 180px;
+  border: 1px solid #174b75;
+  border-radius: 15px;
+  text-align: left;
+}
+#messages p { line-height: 1.5; }
+input {
+  width: 68%;
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid #278bd0;
+  background: #101e30;
+  color: white;
+}
+button {
+  padding: 14px;
+  border: 0;
+  border-radius: 10px;
+  background: #087dcc;
+  color: white;
+  font-weight: bold;
+}
+footer {
+  color: #65849d;
+  font-size: 11px;
+  padding: 25px;
+}
 </style>
 </head>
 <body>
-<header>
- <div><div class="brand">J.A.R.V.I.S.</div><div class="sub">SZEMÉLYI MESTERSÉGES INTELLIGENCIA</div></div>
- <div class="status">RENDSZERÁLLAPOT: <span id="state">KÉSZENLÉT</span><br>FELHASZNÁLÓ: BIAN​KA</div>
-</header>
-<main>
- <section class="panel left">
-  <div class="label">IDŐRENDSZER</div><div class="big" id="clock">--:--:--</div><div class="small" id="date">Dátum betöltése…</div>
-  <div style="height:16px"></div><div class="label">KAPCSOLAT</div><div class="small">FŐMODUL: AKTÍV<br>HANGMODUL: BÖNGÉSZŐFÜGGŐ</div>
- </section>
- <section class="core">
-  <div class="orb"><div class="ring"></div><div class="pulse"></div></div>
-  <div class="coreName">J.A.R.V.I.S.</div><div class="coreText">ÜDVÖZLÖM, BIAN​KA.</div>
- </section>
- <section class="panel right">
-  <div class="label">RENDSZERFIGYELŐ</div><div class="big" style="font-size:clamp(19px,3vw,30px)">ONLINE</div><div class="small">INTERFÉSZ: AKTÍV<br>MEGJELENÍTÉS: HOLOGRAFIKUS</div>
-  <div style="height:16px"></div><div class="label">IDŐJÁRÁS</div><div class="small">Élő időjárás még nincs csatlakoztatva.<br>A következő fejlesztési fázisban hozzáadható.</div>
- </section>
-</main>
-<footer>
- <button id="speak">▶ JARVIS KÖSZÖNTSÖN</button>
- <button id="chat">CHATGPT MEGNYITÁSA</button>
- <button id="fs">TELJES KÉPERNYŐ</button>
- <div id="message">Rendszer inicializálva. Üdvözlöm, Bianka.</div>
-</footer>
+
+<header>J.A.R.V.I.S.</header>
+<div class="status">PERSONAL AI SYSTEM</div>
+
+<div class="core">J</div>
+
+<h2>Üdvözöllek, Bianka!</h2>
+<p>JARVIS rendszer készen áll.</p>
+
+<div id="chat">
+  <div id="messages">
+    <p><b>JARVIS:</b> Jó estét, Bianka. Miben segíthetek?</p>
+  </div>
+</div>
+
+<input id="question" placeholder="Írj JARVIS-nak...">
+<button onclick="sendMessage()">Küldés</button>
+
+<footer>JARVIS • CREATED FOR BIANKA</footer>
+
 <script>
-function tick(){const d=new Date();document.getElementById('clock').textContent=d.toLocaleTimeString('hu-HU');document.getElementById('date').textContent=d.toLocaleDateString('hu-HU',{year:'numeric',month:'long',day:'numeric',weekday:'long'});}
-tick();setInterval(tick,1000);
-document.getElementById('speak').onclick=()=>{const msg='Üdvözlöm, Bianka. JARVIS rendszer készen áll. Miben segíthetek?';document.getElementById('message').textContent=msg;if('speechSynthesis' in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(msg);u.lang='hu-HU';speechSynthesis.speak(u);}else{document.getElementById('message').textContent='A böngésző nem támogatja a hangos felolvasást.';}};
-document.getElementById('chat').onclick=()=>window.open('https://chatgpt.com/','_blank');
-document.getElementById('fs').onclick=()=>{if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});else document.getElementById('message').textContent='iPhone-on a Safariban használd a Megosztás → Főképernyőhöz adás lehetőséget.';};
+function sendMessage() {
+  const input = document.getElementById("question");
+  const messages = document.getElementById("messages");
+
+  if (!input.value.trim()) return;
+
+  const p = document.createElement("p");
+  p.textContent = "BIANKA: " + input.value;
+  messages.appendChild(p);
+
+  const reply = document.createElement("p");
+  reply.textContent =
+    "JARVIS: Az üzeneted megérkezett. Az AI-kapcsolat beállítása még folyamatban van.";
+  messages.appendChild(reply);
+
+  input.value = "";
+}
 </script>
-</body></html>
+
+</body>
+</html>
