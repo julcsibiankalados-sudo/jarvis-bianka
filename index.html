@@ -1,7 +1,126 @@
-padding: 25px;
+
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050b16">
+<title>J.A.R.V.I.S. | Bianka AI</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at 50% 25%, #102d4c, #050b16 65%);
+  color: #eaf5ff;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+header {
+  padding: 28px 10px 8px;
+  color: #48c8ff;
+  font-size: 30px;
+  letter-spacing: 7px;
+  text-shadow: 0 0 20px #168cff;
+}
+
+.status {
+  color: #55d9ff;
+  font-size: 11px;
+  letter-spacing: 4px;
+  margin-top: 8px;
+}
+
+.core {
+  width: 175px;
+  height: 175px;
+  margin: 38px auto 25px;
+  border: 2px solid #35baff;
+  border-radius: 50%;
+  box-shadow: 0 0 25px #168cff, inset 0 0 35px #168cff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 65px;
+  color: #65d8ff;
+  animation: pulse 3s infinite;
+}
+
+@keyframes pulse {
+  50% {
+    box-shadow: 0 0 45px #35baff, inset 0 0 45px #168cff;
+  }
+}
+
+h2 { color: #55caff; font-weight: 400; }
+
+.subtitle {
+  color: #91b9d5;
+  font-size: 13px;
+}
+
+#chat {
+  margin: 25px 14px 15px;
+  padding: 16px;
+  min-height: 210px;
+  max-height: 350px;
+  overflow-y: auto;
+  border: 1px solid #174b75;
+  border-radius: 16px;
+  background: rgba(5, 18, 33, .85);
+  text-align: left;
+}
+
+#messages p {
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+
+.user { color: #a4dfff; }
+.jarvis { color: #65e2ff; }
+
+.input-area {
+  display: flex;
+  gap: 8px;
+  margin: 0 14px;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid #278bd0;
+  background: #101e30;
+  color: white;
+  font-size: 14px;
+  outline: none;
+}
+
+button {
+  padding: 14px 17px;
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #087dcc, #13a8e8);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled { opacity: .5; }
+
+footer {
+  color: #65849d;
+  font-size: 11px;
+  padding: 25px;
 }
 </style>
 </head>
+
 <body>
 
 <header>J.A.R.V.I.S.</header>
@@ -10,98 +129,43 @@ padding: 25px;
 <div class="core">J</div>
 
 <h2>Üdvözöllek, Bianka!</h2>
-<p>JARVIS rendszer készen áll.</p>
+<p class="subtitle">A személyi asszisztensed készen áll.</p>
 
 <div id="chat">
   <div id="messages">
-    <p><b>JARVIS:</b> Jó estét, Bianka. Miben segíthetek?</p>
+    <p class="jarvis"><b>JARVIS:</b> Jó napot, Bianka. Miben segíthetek?</p>
   </div>
 </div>
 
-<input id="question" placeholder="Írj JARVIS-nak...">
-<button id="sendButton" type="button">
+<div class="input-area">
+  <input
+    id="question"
+    type="text"
+    placeholder="Írj JARVIS-nak..."
+    autocomplete="off"
+  >
+  <button id="sendButton" type="button">Küldés</button>
+</div>
 
 <footer>JARVIS • CREATED FOR BIANKA</footer>
 
 <script>
-function sendMessage() {
-  const input = document.getElementById("question");
-  const messages = document.getElementById("messages");
-
-  if (!input.value.trim()) return;
-
-  const p = document.createElement("p");
-  p.textContent = "BIANKA: " + input.value;
-  messages.appendChild(p);
-
-  const reply = document.createElement("p");
-  reply.textContent =
-    "JARVIS: Az üzeneted megérkezett. Az AI-kapcsolat beállítása még folyamatban van.";
-  messages.appendChild(reply);
-
-  input.value = "";
-}
-
-<script>
-const WORKER_URL = "https://jarvis-bianka-ai.julcsibiankalados.workers.dev";
-
-async function sendMessage() {
-  const input = document.getElementById("question");
-  const messages = document.getElementById("messages");
-  const question = input.value.trim();
-
-  if (!question) return;
-
-  const userMessage = document.createElement("p");
-  userMessage.textContent = "BIANKA: " + question;
-  messages.appendChild(userMessage);
-
-  input.value = "";
-
-  const reply = document.createElement("p");
-  reply.textContent = "JARVIS: Feldolgozás folyamatban...";
-  messages.appendChild(reply);
-
-  try {
-    const response = await fetch(WORKER_URL, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        messages: [
-          { role: "user", content: question }
-        ]
-      })
-    });
-
-    const data = await response.json();
-
-    if (!response.ok) {
-      throw new Error(data.error || "Kapcsolati hiba");
-    }
-
-    reply.textContent = "JARVIS: " + data.reply;
-
-  } catch (error) {
-    reply.textContent =
-      "JARVIS: Jelenleg nem tudok kapcsolódni a központi rendszerhez.";
-  }
-}
-
-<script>
-const WORKER_URL = "https://jarvis-bianka-ai.julcsibiankalados.workers.dev";
+const WORKER_URL =
+  "https://jarvis-bianka-ai.julcsibiankalados.workers.dev";
 
 const conversation = [];
 
 const input = document.getElementById("question");
 const messages = document.getElementById("messages");
 const button = document.getElementById("sendButton");
+const chat = document.getElementById("chat");
 
 button.addEventListener("click", sendMessage);
 
 input.addEventListener("keydown", function(event) {
-  if (event.key === "Enter") sendMessage();
+  if (event.key === "Enter") {
+    sendMessage();
+  }
 });
 
 async function sendMessage() {
@@ -110,6 +174,7 @@ async function sendMessage() {
   if (!question || button.disabled) return;
 
   const userMessage = document.createElement("p");
+  userMessage.className = "user";
   userMessage.textContent = "BIANKA: " + question;
   messages.appendChild(userMessage);
 
@@ -117,16 +182,26 @@ async function sendMessage() {
   button.disabled = true;
 
   const reply = document.createElement("p");
+  reply.className = "jarvis";
   reply.textContent = "JARVIS: Feldolgozás folyamatban...";
   messages.appendChild(reply);
 
-  conversation.push({ role: "user", content: question });
+  conversation.push({
+    role: "user",
+    content: question
+  });
+
+  chat.scrollTop = chat.scrollHeight;
 
   try {
     const response = await fetch(WORKER_URL, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ messages: conversation.slice(-12) })
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        messages: conversation.slice(-12)
+      })
     });
 
     const data = await response.json();
@@ -136,19 +211,26 @@ async function sendMessage() {
     }
 
     reply.textContent = "JARVIS: " + data.reply;
-    conversation.push({ role: "assistant", content: data.reply });
+
+    conversation.push({
+      role: "assistant",
+      content: data.reply
+    });
 
   } catch (error) {
-    reply.textContent = "JARVIS: Kapcsolódási hiba: " + error.message;
-    conversation.pop();
-  }
+    reply.textContent =
+      "JARVIS: Kapcsolódási hiba: " + error.message;
 
-  button.disabled = false;
-  input.focus();
+    conversation.pop();
+    console.error("JARVIS hiba:", error);
+
+  } finally {
+    button.disabled = false;
+    chat.scrollTop = chat.scrollHeight;
+    input.focus();
+  }
 }
 </script>
-
-
 
 </body>
 </html>
