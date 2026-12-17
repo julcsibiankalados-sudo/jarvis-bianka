@@ -89,7 +89,66 @@ async function sendMessage() {
       "JARVIS: Jelenleg nem tudok kapcsolódni a központi rendszerhez.";
   }
 }
+
+<script>
+const WORKER_URL = "https://jarvis-bianka-ai.julcsibiankalados.workers.dev";
+
+const conversation = [];
+
+const input = document.getElementById("question");
+const messages = document.getElementById("messages");
+const button = document.getElementById("sendButton");
+
+button.addEventListener("click", sendMessage);
+
+input.addEventListener("keydown", function(event) {
+  if (event.key === "Enter") sendMessage();
+});
+
+async function sendMessage() {
+  const question = input.value.trim();
+
+  if (!question || button.disabled) return;
+
+  const userMessage = document.createElement("p");
+  userMessage.textContent = "BIANKA: " + question;
+  messages.appendChild(userMessage);
+
+  input.value = "";
+  button.disabled = true;
+
+  const reply = document.createElement("p");
+  reply.textContent = "JARVIS: Feldolgozás folyamatban...";
+  messages.appendChild(reply);
+
+  conversation.push({ role: "user", content: question });
+
+  try {
+    const response = await fetch(WORKER_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ messages: conversation.slice(-12) })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || !data.reply) {
+      throw new Error(data.error || "Nem érkezett válasz.");
+    }
+
+    reply.textContent = "JARVIS: " + data.reply;
+    conversation.push({ role: "assistant", content: data.reply });
+
+  } catch (error) {
+    reply.textContent = "JARVIS: Kapcsolódási hiba: " + error.message;
+    conversation.pop();
+  }
+
+  button.disabled = false;
+  input.focus();
+}
 </script>
+
 
 
 </body>
